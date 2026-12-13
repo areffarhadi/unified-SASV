@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--model", default="areffarhadi/unified-SASV",
                     help="local checkpoint dir, or a Hugging Face repo id")
     ap.add_argument("--subfolder", default="spoofceleb", help="subfolder inside a Hugging Face repo")
-    ap.add_argument("--data_root", required=True, help="SpoofCeleb root containing flac/, metadata/, protocol/")
+    ap.add_argument("--data_root", "--spoofceleb_dir", dest="data_root", required=True, help="SpoofCeleb root containing flac/, metadata/, protocol/")
     ap.add_argument("--split", default="evaluation", choices=["development", "evaluation"])
     ap.add_argument("--protocol", default=None,
                     help="trial CSV (default: <data_root>/protocol/sasv_<split>_evaluation_protocol.csv)")
