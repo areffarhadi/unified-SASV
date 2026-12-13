@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from usasv import UnifiedSASV  # noqa: E402
 from usasv.fusion import sasv_score  # noqa: E402
 from usasv.inference import extract_to_cache, load_cache  # noqa: E402
+from usasv.model import is_local_checkpoint  # noqa: E402
 from usasv.metrics import cm_eer, sasv_metrics  # noqa: E402
 
 
@@ -77,7 +78,7 @@ def main():
     cache_dir = os.path.join(args.out_dir, "cache")
 
     if args.stage in ("all", "extract"):
-        model = UnifiedSASV.from_pretrained(args.model, subfolder=None if os.path.isdir(args.model) else args.subfolder,
+        model = UnifiedSASV.from_pretrained(args.model, subfolder=None if is_local_checkpoint(args.model) else args.subfolder,
                                             device=args.device)
         shard_ids = range(args.num_shards) if args.stage == "all" else [args.shard_id]
         for sid in shard_ids:

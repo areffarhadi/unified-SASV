@@ -13,11 +13,11 @@ SASV score = sigmoid(ASV) * CM. Higher means "accept".
 """
 
 import argparse
-import os
 
 import torch
 
 from usasv import UnifiedSASV, load_audio, sasv_score
+from usasv.model import is_local_checkpoint
 
 HF_REPO = "areffarhadi/unified-SASV"
 
@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
-    if os.path.isdir(args.checkpoint):
+    if is_local_checkpoint(args.checkpoint):
         model = UnifiedSASV.from_pretrained(args.checkpoint, device=args.device)
     else:
         model = UnifiedSASV.from_pretrained(HF_REPO, subfolder=args.checkpoint, device=args.device)

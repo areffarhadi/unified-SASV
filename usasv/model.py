@@ -26,6 +26,11 @@ CONFIG_NAME = "config.json"
 WEIGHTS_NAME = "model.safetensors"
 
 
+def is_local_checkpoint(path: str) -> bool:
+    """True if ``path`` is a directory holding a unified checkpoint (config.json)."""
+    return os.path.isfile(os.path.join(path, CONFIG_NAME))
+
+
 class ASVBranch(nn.Module):
     def __init__(
         self,
@@ -144,7 +149,7 @@ class UnifiedSASV(nn.Module):
         from safetensors.torch import load_file
 
         local = os.path.join(path_or_repo, subfolder) if subfolder else path_or_repo
-        if os.path.isdir(local):
+        if is_local_checkpoint(local):
             cfg_path, w_path = os.path.join(local, CONFIG_NAME), os.path.join(local, WEIGHTS_NAME)
         else:
             from huggingface_hub import hf_hub_download
