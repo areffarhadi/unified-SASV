@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+exp/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.log
+.ipynb_checkpoints/
